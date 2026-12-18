@@ -17,11 +17,13 @@ def create_animal_data_str(animals_lst):
     """ Create a string File with animals data: name, diet, location, typ """
     animal_data_string = ""
     for animals in animals_lst:
-        try:
-            animal_data_string += f"\nName: {animals['name']}\n"
-            animal_data_string += f"Diet: {animals['characteristics']['diet']}\n"
-            animal_data_string += f"Location: {animals['locations'][0]}\n"
-            animal_data_string += f"Type: {animals['characteristics']['type']}\n"
+        try: # append information to each string
+            animal_data_string += '<li class="cards__item"><br/>'
+            animal_data_string += f"Name: {animals['name']}<br/>\n"
+            animal_data_string += f"Diet: {animals['characteristics']['diet']}<br/>\n"
+            animal_data_string += f"Location: {animals['locations'][0]}<br/>\n"
+            animal_data_string += f"Type: {animals['characteristics']['type']}<br/>\n"
+            animal_data_string += "</li>"
         except KeyError:
             continue
     return animal_data_string
