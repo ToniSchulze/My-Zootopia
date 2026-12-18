@@ -1,14 +1,34 @@
 import json
 
+
 def load_data(file_path):
   """ Loads data from animals_data.json file """
   with open(file_path, "r") as handle:
     return json.load(handle)
 
 
+def load_template():
+    """ Loads html template animals_template.html" """
+    text = open("animals_template.html").read()
+
+
+def create_animal_data_str(animals_lst):
+    """ Create a string File with animals data: name, diet, location, typ """
+    animal_data_string = ""
+    for animals in animals_lst:
+        try:
+            animal_data_string += f"Name: {animals['name']}\n"
+            animal_data_string += f"Diet: {animals['characteristics']['diet']}\n"
+            animal_data_string += f"Location: {animals['locations'][0]}\n"
+            animal_data_string += f"Type: {animals['characteristics']['type']}\n"
+        except KeyError:
+            continue
+        print(animal_data_string)
+
+
 def show_data_animal(animals_lst):
     """ Show animals name, diet, first location and type """
-    for animals in animals_data:
+    for animals in animals_lst:
         try:
             print(f"Name: {animals['name']}")
             print(f"Diet: {animals['characteristics']['diet']}")
@@ -17,8 +37,13 @@ def show_data_animal(animals_lst):
             print()
         except KeyError:
             continue
+
+
+
 animals_data = load_data('animals_data.json')
-print(show_data_animal(animals_data))
+#print(show_data_animal(animals_data))
+#load_template()
+print(create_animal_data_str(animals_data))
 
 
 
