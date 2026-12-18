@@ -37,8 +37,6 @@ def create_new_html(update_data_string):
         new_html_data.write(update_data_string)
 
 
-
-
 def show_data_animal(animals_lst):
     """ Show animals name, diet, first location and type """
     for animals in animals_lst:
