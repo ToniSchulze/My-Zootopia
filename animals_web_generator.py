@@ -13,11 +13,12 @@ def load_template_string():
     return template_string
 
 
-def create_animal_data_str(animals_lst):
+def create_animal_data_str(animals_lst, skin_type):
     """ Create a string File with animals data: name, diet, location, typ """
     animal_data_string = ""
-    for animals in animals_lst:
-        animal_data_string += serialize_animal(animals)
+    for animal in animals_lst:
+        if animal['characteristics']['skin_type'] == skin_type:
+            animal_data_string += serialize_animal(animal)
     return animal_data_string
 
 
@@ -35,8 +36,7 @@ def serialize_animal(animal_obj):
         output += f"<strong>Skin Type:</strong> {animal_obj['characteristics']['skin_type']}<br/>"
         output += '</p>'
         output += '</li>'
-    except:
-        KeyError
+    except:KeyError
     return output
 
 
@@ -52,9 +52,19 @@ def create_new_html(update_data_string):
         new_html_data.write(update_data_string)
 
 
+def show_skin_type(animals_data):
+    skin_lst = []
+    for animal in animals_data:
+        skin_lst.append(animal['characteristics']['skin_type'])
+        skin_menu = set(skin_lst)
+    print(skin_menu)
+
 def main():
     animals_data = load_data('animals_data.json')
-    update_data_string = replace_animal_data(load_template_string(), create_animal_data_str(animals_data))
+    show_skin_type(animals_data)
+    skintype_input = input("Enter a skin_type for skin_type-HTML: ")
+
+    update_data_string = replace_animal_data(load_template_string(), create_animal_data_str(animals_data, skintype_input))
     create_new_html(update_data_string)
 
 
