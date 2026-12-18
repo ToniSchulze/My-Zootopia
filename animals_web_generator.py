@@ -13,9 +13,10 @@ def show_data_animal(animals_lst):
             print(animals['name'])
             print(animals['characteristics']['diet'])
             print(animals['locations'][0])
-           # print(animals['characteristics']['type'])
+            print(animals['characteristics']['type'])
 
 
 animals_data = load_data('animals_data.json')
-print(show_data_animal(animals_data))
-
+try:
+    print(show_data_animal(animals_data))
+except: KeyError
