@@ -8,7 +8,7 @@ def load_data(file_path):
 
 
 def load_template_string():
-    """ Loads html template animals_template.html" """
+    """ Loads html template animals_template.html """
     template_string = open("animals_template.html").read()
     return template_string
 
@@ -28,11 +28,13 @@ def create_animal_data_str(animals_lst):
 
 
 def replace_animal_data(old_string, new_string):
+    """ replace Placeholder with actual animal datas """
     new_data_string = old_string.replace("__REPLACE_ANIMALS_INFO__",new_string)
     return new_data_string
 
 
 def create_new_html(update_data_string):
+    """ create html file with actual animals data """
     with open(r"animals.html", "w") as new_html_data:
         new_html_data.write(update_data_string)
 
