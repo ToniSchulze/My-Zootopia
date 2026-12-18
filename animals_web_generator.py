@@ -18,12 +18,14 @@ def create_animal_data_str(animals_lst):
     animal_data_string = ""
     for animals in animals_lst:
         try: # append information to each string
-            animal_data_string += '<li class="cards__item"><br/>'
-            animal_data_string += f"Name: {animals['name']}<br/>\n"
-            animal_data_string += f"Diet: {animals['characteristics']['diet']}<br/>\n"
-            animal_data_string += f"Location: {animals['locations'][0]}<br/>\n"
-            animal_data_string += f"Type: {animals['characteristics']['type']}<br/>\n"
-            animal_data_string += "</li>"
+            animal_data_string += '<li class="cards__item">'
+            animal_data_string += f'<div class="card__title">{animals['name']}</div>'
+            animal_data_string += '<p class="card__text">'
+            animal_data_string += f'<strong>Diet:</strong> {animals['characteristics']['diet']}<br/>'
+            animal_data_string += f'<strong>Location:</strong> {animals['locations'][0]}<br/>'
+            animal_data_string += f'<strong>Type:</strong> {animals['characteristics']['type']}<br/>'
+            animal_data_string += '</p>'
+            animal_data_string += '</li>'
         except KeyError:
             continue
     return animal_data_string
