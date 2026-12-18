@@ -7,10 +7,10 @@ def load_data(file_path):
     return json.load(handle)
 
 
-def load_template():
+def load_template_string():
     """ Loads html template animals_template.html" """
-    text = open("animals_template.html").read()
-    return text
+    template_string = open("animals_template.html").read()
+    return template_string
 
 
 def create_animal_data_str(animals_lst):
@@ -29,7 +29,15 @@ def create_animal_data_str(animals_lst):
 
 def replace_animal_data(old_string, new_string):
     new_data_string = old_string.replace("__REPLACE_ANIMALS_INFO__",new_string)
-    print(new_data_string)
+    return new_data_string
+
+
+def create_new_html(update_data_string):
+    with open(r"animals.html", "w") as new_html_data:
+        new_html_data.write(update_data_string)
+
+
+
 
 def show_data_animal(animals_lst):
     """ Show animals name, diet, first location and type """
@@ -48,6 +56,6 @@ animals_data = load_data('animals_data.json')
 #print(show_data_animal(animals_data))
 #load_template()
 #print(create_animal_data_str(animals_data))
-replace_animal_data(load_template(),create_animal_data_str(animals_data))
-
+update_data_string = replace_animal_data(load_template_string(),create_animal_data_str(animals_data))
+create_new_html(update_data_string)
 
