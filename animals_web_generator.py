@@ -25,11 +25,14 @@ def serialize_animal(animal_obj):
     try:
         output = ""
         output += '<li class="cards__item">'
-        output += f'<div class="card__title">{animal_obj['name']}</div>'
+        output += f'<div class="card__title">{animal_obj['name']}</div><br/>'
+        output += f"<strong>Scientific Name:</strong> {animal_obj['taxonomy']['scientific_name']}<br/>"
         output += '<p class="card__text">'
         output += f'<strong>Diet:</strong> {animal_obj['characteristics']['diet']}<br/>'
         output += f'<strong>Location:</strong> {animal_obj['locations'][0]}<br/>'
         output += f"<strong>Type:</strong> {animal_obj['characteristics']['type']}<br/>"
+        output += f"<strong>Color:</strong> {animal_obj['characteristics']['color']}<br/>"
+        output += f"<strong>Skin Type:</strong> {animal_obj['characteristics']['skin_type']}<br/>"
         output += '</p>'
         output += '</li>'
     except:
