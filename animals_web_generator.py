@@ -10,6 +10,7 @@ def load_data(file_path):
 def load_template():
     """ Loads html template animals_template.html" """
     text = open("animals_template.html").read()
+    return text
 
 
 def create_animal_data_str(animals_lst):
@@ -17,14 +18,18 @@ def create_animal_data_str(animals_lst):
     animal_data_string = ""
     for animals in animals_lst:
         try:
-            animal_data_string += f"Name: {animals['name']}\n"
+            animal_data_string += f"\nName: {animals['name']}\n"
             animal_data_string += f"Diet: {animals['characteristics']['diet']}\n"
             animal_data_string += f"Location: {animals['locations'][0]}\n"
             animal_data_string += f"Type: {animals['characteristics']['type']}\n"
         except KeyError:
             continue
-        print(animal_data_string)
+    return animal_data_string
 
+
+def replace_animal_data(old_string, new_string):
+    new_data_string = old_string.replace("__REPLACE_ANIMALS_INFO__",new_string)
+    print(new_data_string)
 
 def show_data_animal(animals_lst):
     """ Show animals name, diet, first location and type """
@@ -39,11 +44,10 @@ def show_data_animal(animals_lst):
             continue
 
 
-
 animals_data = load_data('animals_data.json')
 #print(show_data_animal(animals_data))
 #load_template()
-print(create_animal_data_str(animals_data))
-
+#print(create_animal_data_str(animals_data))
+replace_animal_data(load_template(),create_animal_data_str(animals_data))
 
 
